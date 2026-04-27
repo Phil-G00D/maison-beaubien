@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apply — Maison Beaubien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'JetBrains Mono', monospace;
+    background: #0a0a0a;
+    color: #f4f1ea;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  header, main, footer { position: relative; z-index: 1; }
+  header {
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #8a8580;
+  }
+  .logo-mark {
+    color: #f4f1ea;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .back {
+    color: #8a8580;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  .back:hover { color: #f4f1ea; }
+  .back .arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    margin-right: 6px;
+  }
+  .back:hover .arrow { transform: translateX(-3px); }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 48px 48px;
+  }
+  .form-wrap {
+    width: 100%;
+    max-width: 520px;
+  }
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: #8a8580;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #f4f1ea;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  h1 em { font-style: italic; }
+  .intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: #c8c3b8;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 72px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #8a8580;
+    margin-bottom: 12px;
+  }
+  label .req { color: #f4f1ea; margin-left: 4px; }
+  input, textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #3a3530;
+    padding: 8px 0 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: #f4f1ea;
+    font-weight: 300;
+    transition: border-color 0.3s ease;
+    width: 100%;
+    resize: none;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #4a4540;
+    font-style: italic;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-bottom-color: #f4f1ea;
+  }
+  textarea {
+    min-height: 110px;
+    line-height: 1.5;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .submit-row {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+  }
+  .submit {
+    display: inline-block;
+    padding: 18px 64px;
+    border: 1px solid #f4f1ea;
+    background: transparent;
+    color: #f4f1ea;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+  .submit:hover {
+    background: #f4f1ea;
+    color: #0a0a0a;
+  }
+  .submit:disabled { opacity: 0.4; cursor: wait; }
+
+  /* Success state */
+  .success {
+    display: none;
+    text-align: center;
+    padding: 60px 0;
+    animation: fadeIn 0.8s ease;
+  }
+  .success.visible { display: block; }
+  .success .check {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    color: #f4f1ea;
+    margin-bottom: 32px;
+    line-height: 1;
+  }
+  .success h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    color: #f4f1ea;
+    margin-bottom: 24px;
+    line-height: 1.05;
+  }
+  .success h2 em { font-style: italic; }
+  .success p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: #c8c3b8;
+    font-style: italic;
+    margin-bottom: 48px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .success .home-link {
+    display: inline-block;
+    color: #8a8580;
+    font-size: 10px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid #3a3530;
+    padding-bottom: 4px;
+    transition: all 0.3s ease;
+  }
+  .success .home-link:hover {
+    color: #f4f1ea;
+    border-bottom-color: #f4f1ea;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    padding: 32px 48px;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #5a5550;
+    display: flex;
+    justify-content: space-between;
+  }
+  @media (max-width: 600px) {
+    header, footer { padding: 24px 24px; }
+    main { padding: 48px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-mark">MB</a>
+    <a href="index.html" class="back"><span class="arrow">←</span> Back</a>
+  </header>
+  <main>
+    <div class="form-wrap">
+      <div id="form-view">
+        <div class="label">Application</div>
+        <h1>Apply for <em>membership</em></h1>
+        <p class="intro">Tell us about yourself. We review every application personally.</p>
+        <form id="apply-form" novalidate>
+          <div class="field">
+            <label for="name">Name<span class="req">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email<span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@somewhere.com" required />
+          </div>
+          <div class="field">
+            <label for="instagram">Instagram</label>
+            <input type="text" id="instagram" name="instagram" placeholder="@handle" />
+          </div>
+          <div class="field">
+            <label for="soundcloud">SoundCloud</label>
+            <input type="text" id="soundcloud" name="soundcloud" placeholder="soundcloud.com/..." />
+          </div>
+          <div class="field">
+            <label for="about">Tell us about yourself<span class="req">*</span></label>
+            <textarea id="about" name="about" placeholder="What you listen to, what you collect, what brought you here." required></textarea>
+          </div>
+          <div class="submit-row">
+            <button type="submit" class="submit">Submit application</button>
+          </div>
+        </form>
+      </div>
+      <div id="success-view" class="success">
+        <div class="check">✦</div>
+        <h2>Thank you, <em>your application has been received.</em></h2>
+        <p>We review every submission personally. If selected, you'll hear from us within two weeks.</p>
+        <a href="index.html" class="home-link">Return home</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <span>© 2026</span>
+    <span>By invitation</span>
+  </footer>
+
+  <script>
+    const form = document.getElementById('apply-form');
+    const formView = document.getElementById('form-view');
+    const successView = document.getElementById('success-view');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // basic validation
+      const required = ['name', 'email', 'about'];
+      let valid = true;
+      for (const id of required) {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderBottomColor = '#a04030';
+          valid = false;
+        } else {
+          el.style.borderBottomColor = '';
+        }
+      }
+      const email = document.getElementById('email');
+      if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.style.borderBottomColor = '#a04030';
+        valid = false;
+      }
+      if (!valid) return;
+
+      // gather data (logged for demo; no backend)
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log('Application submitted:', data);
+
+      // brief loading then success state
+      const btn = form.querySelector('.submit');
+      btn.disabled = true;
+      btn.textContent = 'Submitting…';
+      setTimeout(() => {
+        formView.style.display = 'none';
+        successView.classList.add('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 700);
+    });
+
+    // clear error tint as user types
+    form.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', () => { el.style.borderBottomColor = ''; });
+    });
+  </script>
+</body>
+</html>

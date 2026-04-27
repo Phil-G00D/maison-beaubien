@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maison Beaubien — Curated vinyl releases</title>
+<meta name="description" content="Maison Beaubien distributes exclusive vinyl releases to a select audience." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'JetBrains Mono', monospace;
+    background: #0a0a0a;
+    color: #f4f1ea;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  header, main, footer { position: relative; z-index: 1; }
+  header {
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #8a8580;
+  }
+  .logo-mark {
+    color: #f4f1ea;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .meta .dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: #f4f1ea;
+    border-radius: 50%;
+    margin-right: 10px;
+    animation: pulse 2.4s ease-in-out infinite;
+    vertical-align: middle;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.25; }
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 48px;
+  }
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: #8a8580;
+    margin-bottom: 40px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 11vw, 144px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    color: #f4f1ea;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+  }
+  .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: #b8b3a8;
+    margin-bottom: 64px;
+  }
+  .subtitle .sep {
+    color: #6a6560;
+    margin: 0 14px;
+  }
+  .copy {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.5;
+    max-width: 540px;
+    color: #c8c3b8;
+    margin-bottom: 64px;
+    font-style: italic;
+  }
+  .apply {
+    display: inline-block;
+    padding: 18px 56px;
+    border: 1px solid #f4f1ea;
+    background: transparent;
+    color: #f4f1ea;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-decoration: none;
+  }
+  .apply:hover {
+    background: #f4f1ea;
+    color: #0a0a0a;
+  }
+  footer {
+    padding: 32px 48px;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #5a5550;
+    display: flex;
+    justify-content: space-between;
+  }
+  @media (max-width: 600px) {
+    header, footer { padding: 24px 24px; }
+    main { padding: 0 24px; }
+    .subtitle { font-size: 10px; letter-spacing: 0.24em; }
+    .subtitle .sep { margin: 0 8px; }
+    .copy { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-mark">MB</a>
+    <div class="meta"><span class="dot"></span>Now accepting applications</div>
+  </header>
+  <main>
+    <div class="label">Est. MMXXVI</div>
+    <h1>Maison<br><em>Beaubien</em></h1>
+    <div class="subtitle">Curated community<span class="sep">·</span>Exclusive releases<span class="sep">·</span>Vinyl only</div>
+    <p class="copy">Maison Beaubien distributes exclusive vinyl releases to a select audience.</p>
+    <a href="apply.html" class="apply">Apply</a>
+  </main>
+  <footer>
+    <span>© 2026</span>
+    <span>By invitation</span>
+  </footer>
+</body>
+</html>
